@@ -1,66 +1,137 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import styles from '@/app/page.module.scss'
+import Image from 'next/image'
+import logo from '../../public/images/logo.png'
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+	return (
+		<div>
+			<header className={styles.header}>
+				<nav className={styles.nav}>
+					<div className={styles.inner}>
+						<div className={styles.accountWrapper}>
+							<svg
+								width='40'
+								height='40'
+								viewBox='0 0 40 40'
+								fill='none'
+								xmlns='http://www.w3.org/2000/svg'
+							>
+								<mask
+									id='mask0_20_27'
+									style={{ maskType: 'alpha' }}
+									maskUnits='userSpaceOnUse'
+									x='0'
+									y='0'
+									width='40'
+									height='40'
+								>
+									<rect width='40' height='40' fill='#D9D9D9' />
+								</mask>
+								<g mask='url(#mask0_20_27)'>
+									<path
+										d='M9.79066 29.2436C11.3726 28.1282 12.991 27.2586 14.6459 26.6346C16.3008 26.0107 18.0855 25.6987 20 25.6987C21.9146 25.6987 23.7021 26.0107 25.3627 26.6346C27.0234 27.2586 28.6446 28.1282 30.2265 29.2436C31.3796 27.9281 32.2534 26.5004 32.8478 24.9606C33.4422 23.4208 33.7394 21.7673 33.7394 20C33.7394 16.1474 32.4126 12.8944 29.7591 10.2409C27.1056 7.5874 23.8526 6.26065 20 6.26065C16.1475 6.26065 12.8945 7.5874 10.241 10.2409C7.58746 12.8944 6.26071 16.1474 6.26071 20C6.26071 21.7673 6.56075 23.4208 7.16083 24.9606C7.76091 26.5004 8.63753 27.9281 9.79066 29.2436ZM19.9942 21.0469C18.4881 21.0469 17.2201 20.53 16.1902 19.4962C15.1603 18.4624 14.6454 17.1925 14.6454 15.6864C14.6454 14.1804 15.1623 12.9124 16.1961 11.8825C17.2299 10.8526 18.4999 10.3376 20.0059 10.3376C21.512 10.3376 22.7799 10.8545 23.8098 11.8884C24.8397 12.9222 25.3547 14.1921 25.3547 15.6981C25.3547 17.2042 24.8378 18.4722 23.804 19.5021C22.7702 20.532 21.5002 21.0469 19.9942 21.0469ZM20.013 35.8333C17.8171 35.8333 15.757 35.4198 13.8327 34.5929C11.9085 33.7659 10.2299 32.6352 8.79696 31.2008C7.36401 29.7663 6.23408 28.0899 5.40716 26.1715C4.58022 24.2531 4.16675 22.1953 4.16675 19.9979C4.16675 17.8006 4.58022 15.7434 5.40716 13.8264C6.23408 11.9094 7.36478 10.2336 8.79925 8.79919C10.2337 7.36472 11.9101 6.23402 13.8285 5.4071C15.7469 4.58016 17.8047 4.16669 20.0021 4.16669C22.1994 4.16669 24.2566 4.58016 26.1736 5.4071C28.0907 6.23402 29.7664 7.36472 31.2008 8.79919C32.6353 10.2336 33.766 11.9097 34.5929 13.8273C35.4199 15.7449 35.8333 17.7981 35.8333 19.987C35.8333 22.183 35.4199 24.2431 34.5929 26.1673C33.766 28.0915 32.6353 29.7701 31.2008 31.2031C29.7664 32.636 28.0904 33.7659 26.1728 34.5929C24.2551 35.4198 22.2019 35.8333 20.013 35.8333ZM20 33.7393C21.5342 33.7393 23.0362 33.4945 24.5059 33.0048C25.9757 32.5151 27.3348 31.7585 28.5834 30.735C27.3348 29.8034 25.9871 29.0801 24.5401 28.5651C23.0932 28.0502 21.5798 27.7927 20 27.7927C18.4203 27.7927 16.9042 28.0475 15.452 28.5571C13.9997 29.0667 12.6581 29.7927 11.4274 30.735C12.6688 31.7585 14.0244 32.5151 15.4942 33.0048C16.9639 33.4945 18.4658 33.7393 20 33.7393ZM20.0015 18.953C20.9422 18.953 21.7205 18.6445 22.3366 18.0274C22.9527 17.4103 23.2607 16.6314 23.2607 15.6908C23.2607 14.7502 22.9522 13.9718 22.3351 13.3557C21.718 12.7396 20.9391 12.4316 19.9985 12.4316C19.0579 12.4316 18.2796 12.7401 17.6635 13.3572C17.0474 13.9743 16.7393 14.7532 16.7393 15.6938C16.7393 16.6344 17.0479 17.4127 17.665 18.0289C18.2821 18.645 19.0609 18.953 20.0015 18.953Z'
+										fill='white'
+										fillOpacity='0.75'
+									/>
+								</g>
+							</svg>
+						</div>
+						<div className={styles.searchWrapper}>
+							<svg
+								width='48'
+								height='48'
+								viewBox='0 0 48 48'
+								fill='none'
+								xmlns='http://www.w3.org/2000/svg'
+							>
+								<mask
+									id='mask0_20_63'
+									style={{ maskType: 'alpha' }}
+									maskUnits='userSpaceOnUse'
+									x='0'
+									y='0'
+									width='48'
+									height='48'
+								>
+									<rect width='48' height='48' fill='#D9D9D9' />
+								</mask>
+								<g mask='url(#mask0_20_63)'>
+									<path
+										d='M18.9577 30.8961C15.5649 30.8961 12.6917 29.7199 10.3381 27.3673C7.98454 25.0148 6.80774 22.1648 6.80774 18.8173C6.80774 15.4699 7.98402 12.6199 10.3366 10.2674C12.6891 7.91481 15.5428 6.73853 18.8975 6.73853C22.2523 6.73853 25.1055 7.91481 27.4571 10.2674C29.8087 12.6199 30.9845 15.4701 30.9845 18.8179C30.9845 20.2188 30.7448 21.5827 30.2653 22.9096C29.7858 24.2366 29.0922 25.4385 28.1845 26.5154L40.3615 38.6116C40.5846 38.8198 40.6993 39.093 40.7057 39.4312C40.7121 39.7694 40.5974 40.0532 40.3615 40.2827C40.1256 40.5121 39.8418 40.6269 39.51 40.6269C39.1783 40.6269 38.9018 40.5089 38.6807 40.2731L26.5538 28.1461C25.5589 29.0266 24.3987 29.705 23.0733 30.1815C21.7479 30.6579 20.3761 30.8961 18.9577 30.8961ZM18.9269 28.627C21.6588 28.627 23.9731 27.675 25.87 25.7712C27.7669 23.8673 28.7154 21.5494 28.7154 18.8173C28.7154 16.0853 27.7669 13.7673 25.87 11.8635C23.9731 9.95964 21.6588 9.00772 18.9269 9.00772C16.178 9.00772 13.8491 9.95964 11.9402 11.8635C10.0314 13.7673 9.07694 16.0853 9.07694 18.8173C9.07694 21.5494 10.0314 23.8673 11.9402 25.7712C13.8491 27.675 16.178 28.627 18.9269 28.627Z'
+										fill='white'
+										fillOpacity='0.75'
+									/>
+								</g>
+							</svg>
+						</div>
+					</div>
+					<div className={styles.logoWrapper}>
+						<Image src={logo} alt='logo' />
+					</div>
+				</nav>
+			</header>
+			<main className={styles.main}>
+				<section className={styles.hero}>
+					<div className={styles.wrapper}>
+						<div className={styles.menu}>
+							<div className={styles.firstLine}></div>
+							<div className={styles.secondLine}></div>
+						</div>
+						<h1 className={styles.heroTitle}>Adventure awaits. Let's go!</h1>
+						<span className={styles.arrowDown}>
+							<svg
+								width='59'
+								height='78'
+								viewBox='0 0 59 78'
+								fill='none'
+								xmlns='http://www.w3.org/2000/svg'
+							>
+								<rect
+									x='2'
+									y='2'
+									width='55'
+									height='74'
+									rx='27.5'
+									stroke='white'
+									strokeOpacity='0.75'
+									strokeWidth='4'
+								/>
+								<path
+									d='M31.5 30C31.5 29.1716 30.8284 28.5 30 28.5C29.1716 28.5 28.5 29.1716 28.5 30L31.5 30ZM28.9393 59.0607C29.5251 59.6464 30.4749 59.6464 31.0607 59.0607L40.6066 49.5147C41.1924 48.9289 41.1924 47.9792 40.6066 47.3934C40.0208 46.8076 39.0711 46.8076 38.4853 47.3934L30 55.8787L21.5147 47.3934C20.9289 46.8076 19.9792 46.8076 19.3934 47.3934C18.8076 47.9792 18.8076 48.9289 19.3934 49.5147L28.9393 59.0607ZM28.5 30L28.5 58L31.5 58L31.5 30L28.5 30Z'
+									fill='white'
+									fillOpacity='0.75'
+								/>
+							</svg>
+						</span>
+						<h2 className={styles.heroSubtitle}>Forest Stay</h2>
+						<p className={styles.heroText}>
+							Integration with social media platforms for sharing travel plans
+							and experiences.
+						</p>
+						<p className={styles.heroText}>
+							Integration with social media platforms for sharing
+						</p>
+					</div>
+				</section>
+
+				<section className={styles.list}>
+					<div className={styles.item}>
+						<p className={styles.text}>Forest stay</p>
+					</div>
+					<div className={styles.item}>
+						<p className={styles.text}>Sunset</p>
+					</div>
+					<div className={styles.item}>
+						<p className={styles.text}>Tree House</p>
+					</div>
+					<div className={styles.item}>
+						<p className={styles.text}>Forest Track</p>
+					</div>
+					<div className={styles.item}>
+						<p className={styles.text}>Tracking</p>
+					</div>
+				</section>
+			</main>
+		</div>
+	)
 }
